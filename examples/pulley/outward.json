@@ -1,0 +1,245 @@
+{
+ "source": "fourbelt 大带轮带偏移的分段转向试验。仅取局部实体。",
+ "units": "mm",
+ "bounds": {
+  "V-large": [
+   -129.5,
+   -160.25,
+   -160.25,
+   -66.49999999999999,
+   160.25,
+   160.25
+  ],
+  "SI-L": [
+   -120.00000000000001,
+   -25.0,
+   -25.0,
+   35.0,
+   25.0,
+   25.0
+  ],
+  "K2": [
+   -120.0,
+   -4.0,
+   11.0,
+   -75.0,
+   4.0,
+   18.0
+  ]
+ },
+ "fixed": [
+  "SI-L",
+  "K2"
+ ],
+ "flexible": [],
+ "intact": [],
+ "before": [
+  [
+   "D.pulley",
+   "D.pulley-up"
+  ],
+  [
+   "A.pulley-up",
+   "A.pulley"
+  ],
+  [
+   "D.pulley-up",
+   "D.pulley-park"
+  ],
+  [
+   "A.pulley-park",
+   "A.pulley-up"
+  ]
+ ],
+ "transfers": [
+  {
+   "at": "D.pulley",
+   "body": "V-large",
+   "past": "SI-L",
+   "axis": "-x",
+   "reserve": 1.5
+  },
+  {
+   "at": "A.pulley-up",
+   "body": "V-large",
+   "past": "SI-L",
+   "axis": "-x",
+   "reserve": 1.5
+  }
+ ],
+ "remove": [
+  {
+   "id": "D.pulley",
+   "move": [
+    "V-large"
+   ],
+   "by": [
+    -55,
+    0,
+    0
+   ],
+   "step": 8
+  },
+  {
+   "id": "D.pulley-up",
+   "move": [
+    "V-large"
+   ],
+   "by": [
+    0,
+    0,
+    2
+   ],
+   "step": 2
+  },
+  {
+   "id": "D.shift",
+   "move": [
+    "V-large"
+   ],
+   "by": [
+    -3,
+    0,
+    0
+   ],
+   "step": 1
+  },
+  {
+   "id": "D.sweep",
+   "move": [
+    "V-large"
+   ],
+   "by": [
+    0,
+    0,
+    180
+   ],
+   "step": 2
+  },
+  {
+   "id": "D.return",
+   "move": [
+    "V-large"
+   ],
+   "by": [
+    3,
+    0,
+    0
+   ],
+   "step": 1
+  },
+  {
+   "id": "D.high",
+   "move": [
+    "V-large"
+   ],
+   "by": [
+    0,
+    0,
+    18
+   ],
+   "step": 2
+  },
+  {
+   "id": "D.pulley-park",
+   "move": [
+    "V-large"
+   ],
+   "by": [
+    -240,
+    0,
+    0
+   ],
+   "step": 20
+  }
+ ],
+ "install": [
+  {
+   "id": "A.pulley-park",
+   "move": [
+    "V-large"
+   ],
+   "by": [
+    240,
+    0,
+    0
+   ],
+   "step": 20
+  },
+  {
+   "id": "A.high",
+   "move": [
+    "V-large"
+   ],
+   "by": [
+    0,
+    0,
+    -18
+   ],
+   "step": 2
+  },
+  {
+   "id": "A.return",
+   "move": [
+    "V-large"
+   ],
+   "by": [
+    -3,
+    0,
+    0
+   ],
+   "step": 1
+  },
+  {
+   "id": "A.sweep",
+   "move": [
+    "V-large"
+   ],
+   "by": [
+    0,
+    0,
+    -180
+   ],
+   "step": 2
+  },
+  {
+   "id": "A.shift",
+   "move": [
+    "V-large"
+   ],
+   "by": [
+    3,
+    0,
+    0
+   ],
+   "step": 1
+  },
+  {
+   "id": "A.pulley-up",
+   "move": [
+    "V-large"
+   ],
+   "by": [
+    0,
+    0,
+    -2
+   ],
+   "step": 2
+  },
+  {
+   "id": "A.pulley",
+   "move": [
+    "V-large"
+   ],
+   "by": [
+    55,
+    0,
+    0
+   ],
+   "step": 8
+  }
+ ],
+ "pending": [],
+ "model_sha256": "69abbffee79974c77ad0c938d44c573177299fe706e178bc777eefad7d8e2896",
+ "legacy_sha256": "1ff5f09e92316b45ceb0a6a3620bee4359cfb16b8e08c91acaf00421f9680e1e"
+}

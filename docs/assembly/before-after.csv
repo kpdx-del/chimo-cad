@@ -1,0 +1,21 @@
+﻿实体数,操作,工序变体,预期拦截原因,修订前,修订后,修订后报告代码
+49,拆出,净距不足且采样过疏,GATE_CLEARANCE / SAMPLE_TOO_COARSE,review,blocked,GATE_CLEARANCE / HANDOFF_LOST / SAMPLE_TOO_COARSE
+49,拆出,采样过疏,SAMPLE_TOO_COARSE,review,blocked,SAMPLE_TOO_COARSE
+49,拆出,途中丢失净距,GATE_CLEARANCE,review,blocked,GATE_CLEARANCE / HANDOFF_LOST
+49,拆出,保留净距的对照,无,review,review,无
+49,拆出,柔带成员遗漏,STEP_MEMBERS,review,blocked,STEP_MEMBERS
+49,装回,净距不足且采样过疏,GATE_CLEARANCE / SAMPLE_TOO_COARSE,review,blocked,GATE_CLEARANCE / SAMPLE_TOO_COARSE
+49,装回,采样过疏,SAMPLE_TOO_COARSE,review,blocked,SAMPLE_TOO_COARSE
+49,装回,途中丢失净距,GATE_CLEARANCE,review,blocked,GATE_CLEARANCE
+49,装回,保留净距的对照,无,review,review,无
+49,装回,柔带成员遗漏,STEP_MEMBERS,review,blocked,STEP_MEMBERS
+105,拆出,净距不足且采样过疏,GATE_CLEARANCE / SAMPLE_TOO_COARSE,review,blocked,GATE_CLEARANCE / HANDOFF_LOST / SAMPLE_TOO_COARSE
+105,拆出,采样过疏,SAMPLE_TOO_COARSE,review,blocked,SAMPLE_TOO_COARSE
+105,拆出,途中丢失净距,GATE_CLEARANCE,review,blocked,GATE_CLEARANCE / HANDOFF_LOST
+105,拆出,保留净距的对照,无,review,review,无
+105,拆出,柔带成员遗漏,STEP_MEMBERS,review,blocked,STEP_MEMBERS
+105,装回,净距不足且采样过疏,GATE_CLEARANCE / SAMPLE_TOO_COARSE,review,blocked,GATE_CLEARANCE / SAMPLE_TOO_COARSE
+105,装回,采样过疏,SAMPLE_TOO_COARSE,review,blocked,SAMPLE_TOO_COARSE
+105,装回,途中丢失净距,GATE_CLEARANCE,review,blocked,GATE_CLEARANCE
+105,装回,保留净距的对照,无,review,review,无
+105,装回,柔带成员遗漏,STEP_MEMBERS,review,blocked,STEP_MEMBERS

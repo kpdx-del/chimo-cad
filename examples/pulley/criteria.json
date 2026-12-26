@@ -1,0 +1,52 @@
+{
+ "source": "按轴端−120及轮缘−66.5的独立局部审查。净距1.5、转向采样上限2为反例约定。",
+ "scope": "fixture",
+ "gates": [
+  {
+   "body": "V-large",
+   "past": "SI-L",
+   "axis": "-x",
+   "reserve": 1.5,
+   "exit": "D.pulley",
+   "turn": "D.pulley-up",
+   "lower": "A.pulley-up",
+   "seat": "A.pulley",
+   "max_step": 2
+  }
+ ],
+ "inventory": [
+  "V-large",
+  "SI-L",
+  "K2"
+ ],
+ "fixed": [
+  "SI-L",
+  "K2"
+ ],
+ "members": {
+  "D.pulley": [
+   "V-large"
+  ],
+  "D.pulley-up": [
+   "V-large"
+  ],
+  "A.pulley-up": [
+   "V-large"
+  ],
+  "A.pulley": [
+   "V-large"
+  ]
+ },
+ "intact": [],
+ "flexible": [],
+ "before": [
+  [
+   "D.pulley",
+   "D.pulley-up"
+  ],
+  [
+   "A.pulley-up",
+   "A.pulley"
+  ]
+ ]
+}

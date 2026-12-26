@@ -1,5 +1,12 @@
 # 尺墨 · ChiMo 完整计划与交接
 
+## 2026-12-27 双向装拆与轴系改错
+
+- 从[案例和验收边界](docs/assembly/README.md)查看锥齿轮轴系与四带减速器。两份教材按印刷页和图表号列出处，仓库只含独立整理的案例与复验数据。
+- [双向装拆](references/assembly-cycle.md)与[工具通道](references/assembly-tools.md)分别验证。优先用[带轮反例](README.md#复现带轮反例)检查途中回移。两条路径终点都正确，回推的路线应在拆出和装回各有一次净距报警。无三维依赖时只报告工序结论。
+- [二维测站](references/assembly-space.md)增加竖轴方向，旧输入默认横轴。独立工序清单可通过原有 `gearbox_library.check(obj)` 的 `space` 接入，不启动外部程序。
+- 后续重点复核带轮接触和同径螺钉的分歧，扩充真实工具和装配剖面反例。涉及旋转、柔性、预紧、载荷及现场空间时保留实物与工艺复核。
+
 ## 2026-12-26 装配审查与拆卸路径
 
 - [装配审查](references/assembly.md)按装入、工作、拆出复盘课程案例。[接口预检](references/gearbox.md)保留 `check(obj)` 及旧清单，选填 `space`。单独的[空间检查](references/assembly-space.md)还可用 `--dxf` 读取指定座缘，缺证据时报告待核。

@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 
 import ezdxf
 
@@ -34,6 +35,46 @@ class AssemblySpaceTest(unittest.TestCase):
         for y in (811,943):
             msp.add_lwpolyline([(252, y), (290, y)])
         self.assertIn("BOSS_UNKNOWN", codes(audit_space(self.s, msp)))
+
+    def test_vertical_six_bosses_scan_once_and_refresh_after_edit(self):
+        msp = ezdxf.new(units=4).modelspace()
+        self.s.pop("view_y")
+        self.s.update(probe_axis="y", view_x=[201, 771])
+        # Independent A.6 station coordinates, with both directions and closed edges.
+        centers = [678, 533, 363, 678, 533, 363]
+        diameters = [132, 142, 172, 132, 142, 172]
+        for i, row in enumerate(self.s["covers"]):
+            a, b = (165, 203) if i < 3 else (483, 445)
+            x = centers[i]
+            row.update(probe=[a, b, x], measured_od=999)
+            u, v = x-diameters[i]/2, x+diameters[i]/2
+            msp.add_lwpolyline([(u, a), (v, a), (v, b), (u, b)], close=True)
+        with patch.object(msp, "query", wraps=msp.query) as query:
+            report = audit_space(self.s, msp)
+            query.assert_called_once_with("LINE LWPOLYLINE")
+        self.assertEqual([report["metrics"][c["id"]]["measured_od"] for c in self.s["covers"]], diameters)
+        self.assertNotIn("BOSS_UNKNOWN", codes(report))
+        msp.delete_entity(msp.query("LWPOLYLINE").first)
+        changed = audit_space(self.s, msp)
+        self.assertIn("BOSS_UNKNOWN", codes(changed))
+        self.assertNotIn("measured_od", changed["metrics"]["1L"])
+
+    def test_vertical_probe_rejects_wrong_axis_window_bulge_and_ambiguity(self):
+        msp = ezdxf.new(units=4).modelspace()
+        p = [203, 165, 678]
+        msp.add_line((612, 165), (612, 203))
+        msp.add_lwpolyline([(744, 165, 0.2), (744, 203, 0)], format="xyb")
+        self.assertIsNone(measured_boss(msp, p, probe_axis="y"))
+        msp.add_line((744, 203), (744, 165))
+        self.assertEqual(measured_boss(msp, p, 90, probe_axis="y"), 132)
+        self.assertIsNone(measured_boss(msp, p))
+        for x in (597, 759):
+            msp.add_line((x, 165), (x, 203), dxfattribs={"linetype": "CONTINUOUS"})
+        self.assertIsNone(measured_boss(msp, p, probe_axis="y"))
+        self.assertEqual(measured_boss(msp, p, probe_axis="y", view_x=[610, 750]), 132)
+        for settings in ({"probe_axis": "z"}, {"probe_axis": "y"}, {"view_x": [610, 750]}):
+            with self.subTest(settings=settings), self.assertRaises(ValueError):
+                audit_space(dict(self.s, **settings), msp)
 
     def test_same_probe_cannot_certify_both_sides(self):
         msp = ezdxf.new(units=4).modelspace()

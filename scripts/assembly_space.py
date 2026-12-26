@@ -37,19 +37,21 @@ def circle(y, pcd, n, angle):
         yield y + pcd / 2 * math.cos(theta), pcd / 2 * math.sin(theta)
 
 
-def measured_boss(msp, probe, seat=0, layer=None, view_y=None):
-    """Require actual horizontal edges between both stations on opposite sides."""
-    x1, x2, yc = map(_number, probe)
-    if x1 == x2:
-        raise ValueError("测量站不能重合")
-    ends = sorted((x1, x2))
-    window = interval(view_y) if view_y is not None else (-math.inf, math.inf)
-    if not window[0] < yc < window[1]:
-        raise ValueError("测站中心不在视图中")
-    offsets = set()
+def _probe_frame(probe_axis, view_y, view_x):
+    """Map modelspace to axial/transverse coordinates without changing the DXF."""
+    if probe_axis not in ("x", "y"):
+        raise ValueError("probe_axis 只支持 x 或 y")
+    if (probe_axis == "x" and view_x is not None) or (probe_axis == "y" and view_y is not None):
+        raise ValueError("横轴图请用 view_y，竖轴图请用 view_x，切换方向时需转换窗口")
+    bounds = view_y if probe_axis == "x" else view_x
+    return (0 if probe_axis == "x" else 1,
+            interval(bounds) if bounds is not None else (-math.inf, math.inf))
+
+
+def _probe_edges(msp, axial, window):
+    """Read once per audit. Do not cache across edits to the drawing."""
+    transverse = 1 - axial
     for e in msp.query("LINE LWPOLYLINE"):
-        if layer is not None and e.dxf.layer != layer:
-            continue
         if e.dxf.invisible or e.dxf.layer not in msp.doc.layers:
             continue
         entity_layer = msp.doc.layers.get(e.dxf.layer)
@@ -68,12 +70,29 @@ def measured_boss(msp, probe, seat=0, layer=None, view_y=None):
             if e.dxf.extrusion != (0, 0, 1):
                 continue
         for a, b, bulge in edges:
-            if bulge or abs(a[1]-b[1]) > 1e-6 or not window[0] <= a[1] <= window[1]:
+            t = a[transverse]
+            if bulge or abs(t-b[transverse]) > 1e-6 or not window[0] <= t <= window[1]:
                 continue
-            if min(a[0], b[0]) <= ends[0]+1e-6 and max(a[0], b[0]) >= ends[1]-1e-6:
-                offsets.add(round(float(a[1])-yc, 6))
+            yield e.dxf.layer, min(a[axial], b[axial]), max(a[axial], b[axial]), float(t)
+
+
+def _match_boss(edges, probe, seat, layer, window):
+    s1, s2, center = map(_number, probe)
+    if s1 == s2:
+        raise ValueError("测量站不能重合")
+    lo, hi = sorted((s1, s2))
+    if not window[0] < center < window[1]:
+        raise ValueError("测站中心不在视图中")
+    offsets = {round(t-center, 6) for name, start, end, t in edges
+               if (layer is None or name == layer) and start <= lo+1e-6 and end >= hi-1e-6}
     matches = [2*r for r in offsets if 2*r > seat+1e-6 and -r in offsets]
     return matches[0] if len(matches) == 1 else None
+
+
+def measured_boss(msp, probe, seat=0, layer=None, view_y=None, *, probe_axis="x", view_x=None):
+    """Measure symmetric edges. Use [x1,x2,y] by default, or [y1,y2,x] for axis y."""
+    axial, window = _probe_frame(probe_axis, view_y, view_x)
+    return _match_boss(_probe_edges(msp, axial, window), probe, seat, layer, window)
 
 
 def pulley_blockers(wheel, centers, radius):
@@ -124,7 +143,8 @@ def audit_space(spec, msp=None, parts=None):
     if not isinstance(spec, dict) or not isinstance(spec.get("source"), str) or not spec["source"].strip():
         raise ValueError("space 需给出 source")
     groups = ("covers", "seals", "couplings", "spacers", "pullers", "rails", "pairs")
-    unknown = set(spec) - set(groups) - {"source", "steps", "before", "pulley", "view_y"}
+    unknown = set(spec) - set(groups) - {"source", "steps", "before", "pulley", "probe_axis", "view_y", "view_x",
+                                       "cycle", "cycle_criteria"}
     if unknown:
         raise ValueError(f"未知检查组 {sorted(unknown)}")
     steps = _names(spec["steps"], "steps") if "steps" in spec else []
@@ -137,6 +157,8 @@ def audit_space(spec, msp=None, parts=None):
         raise ValueError("pulley.face 只支持 L/R")
     if msp is not None and (not spec.get("covers") or msp.doc.units != 4):
         raise ValueError("DXF 座径实测需提供 covers 和毫米单位的模型空间")
+    axial, window = _probe_frame(spec.get("probe_axis", "x"), spec.get("view_y"), spec.get("view_x"))
+    edges = tuple(_probe_edges(msp, axial, window)) if msp is not None else ()
 
     def issue(code, evidence, fix, level="error"):
         issues.append(dict(part=name, severity=level, code=code, location=group,
@@ -179,7 +201,7 @@ def audit_space(spec, msp=None, parts=None):
                 issue("PROBE_REUSED", f"与 {owner} 重用同一对测站 {position}", "按端盖的实际位置重取两站，反向填写仍是原测站")
                 return None
         used_probes.append((position, layer, name))
-        return measured_boss(msp, row["probe"], seat, layer, spec.get("view_y"))
+        return _match_boss(edges, row["probe"], seat, layer, window)
 
     def check_cover():
         compare({"pcd": "pcd", "seat": "seat", "od": "outside"})
@@ -335,7 +357,14 @@ def audit_space(spec, msp=None, parts=None):
                 check()
             except KeyError as exc:
                 issue("SPACE_INCOMPLETE", f"缺字段 {exc.args[0]}", "补全参数和来源再复验", "review")
-    if not metrics:
+    cycle = None
+    if "cycle_criteria" in spec and ("cycle" not in spec or not isinstance(spec["cycle_criteria"], dict)):
+        raise ValueError("独立验收清单需与 cycle 一起提供")
+    if "cycle" in spec:
+        from assembly_cycle import audit_cycle
+        cycle = audit_cycle(spec["cycle"], spec.get("cycle_criteria"))
+        issues.extend(cycle.pop("issues"))
+    if not metrics and not cycle:
         raise ValueError("空间清单为空")
     for (name, side, y, r, points, tool), (other, side2, u, r2, points2, tool2) in combinations(covers, 2):
         if side != side2:
@@ -350,9 +379,21 @@ def audit_space(spec, msp=None, parts=None):
             if diameter and min(math.hypot(a-offset,b) for a,b in centers) < radius+diameter/2:
                 issue("TOOL_NEIGHBOR", f"{label} 的直退投影与相邻盖 {name}/{other} 相交",
                       "核轴向高度差、实际工具和顺序", "review")
-    return dict(status="blocked" if any(i["severity"] == "error" for i in issues) else "review",
-                formal_available=False, issues=issues, metrics=metrics,
-                untested=[g for g in groups if not spec.get(g)] + ([] if wheel else ["pulley"]))
+    untested = [g for g in groups if not spec.get(g)] + ([] if wheel else ["pulley"])
+    if (cycle is None or cycle["scope"] != "assembly" or
+            any(i["code"] in ("SCOPE_MISMATCH", "SCOPE_INCOMPLETE") for i in issues)):
+        untested.append("cycle")
+        if steps or cycle is not None:
+            group, name = "steps", "全机"
+            issue("CYCLE_UNVERIFIED", "全机范围未获独立核对，未证明拆出、停放和装回路径",
+                  "按实体清单提供 cycle，并独立运行双向实体复验", "review")
+    # A space/cycle declaration never executes external programs or trusts an old result.
+    untested.append("solid_motion")
+    result = dict(status="blocked" if any(i["severity"] == "error" for i in issues) else "review",
+                  formal_available=False, issues=issues, metrics=metrics, untested=untested)
+    if cycle is not None:
+        result["cycle"] = cycle
+    return result
 
 
 def main():
