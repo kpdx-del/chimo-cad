@@ -1,0 +1,1007 @@
+{
+  "schema_version": 1,
+  "name": "减速器零件与配合标注扩展",
+  "scope": "二维课程草图，尺寸单位 mm。接口值由项目指定，不含自动选公差和采购牌号。",
+  "categories": [
+    {
+      "id": "belt_drive",
+      "name_zh": "普通V带、带组",
+      "name_en": "belt drive",
+      "aliases": [
+        "普通V带",
+        "带组"
+      ],
+      "status": "candidate",
+      "parameters": {
+        "required": [
+          {
+            "name": "profile",
+            "label_zh": "截型",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "count",
+            "label_zh": "根数",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "length",
+            "label_zh": "基准长",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "power",
+            "label_zh": "设计功率",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "capacity",
+            "label_zh": "单根修正功率",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "center",
+            "label_zh": "中心距",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          }
+        ],
+        "conditional": [],
+        "optional": []
+      },
+      "drawing": {
+        "review": "基准长与内周长分开，按修正额定功率向上取整，校核两个轮的槽数与轮径。",
+        "representation_status": "course_only"
+      },
+      "sources": [
+        "GB/T 13575.1—2022，表1、4、7、10、23、24"
+      ],
+      "implementation": {
+        "data_status": "project_input",
+        "helper_status": "preflight_only",
+        "formal_available": false,
+        "formal_reason": "仅核对指定接口，产品数据及工艺另审"
+      }
+    },
+    {
+      "id": "v_pulley",
+      "name_zh": "多槽带轮、V带轮",
+      "name_en": "v pulley",
+      "aliases": [
+        "多槽带轮",
+        "V带轮"
+      ],
+      "status": "candidate",
+      "parameters": {
+        "required": [
+          {
+            "name": "profile",
+            "label_zh": "槽型",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "count",
+            "label_zh": "槽数",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "pitch",
+            "label_zh": "槽距",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "edge",
+            "label_zh": "边距",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "width",
+            "label_zh": "轮宽",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "datum",
+            "label_zh": "基准径",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "angle",
+            "label_zh": "槽角",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "top",
+            "label_zh": "槽上高",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "bottom",
+            "label_zh": "槽下深",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "groove",
+            "label_zh": "基准宽",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "od",
+            "label_zh": "外径",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "hub",
+            "label_zh": "毂长",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "joint",
+            "label_zh": "连接号",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          }
+        ],
+        "conditional": [],
+        "optional": []
+      },
+      "drawing": {
+        "review": "两视图分别表达孔与键槽、纵剖与槽形。区分轮宽和毂长。核端部余量及槽底壁厚。",
+        "representation_status": "course_only"
+      },
+      "sources": [
+        "GB/T 13575.1—2022 表4，轮毂与键按本机接口设计"
+      ],
+      "implementation": {
+        "data_status": "project_input",
+        "helper_status": "preflight_only",
+        "formal_available": false,
+        "formal_reason": "仅核对指定接口，产品数据及工艺另审"
+      }
+    },
+    {
+      "id": "shaft_step",
+      "name_zh": "阶梯轴、齿轮轴",
+      "name_en": "shaft step",
+      "aliases": [
+        "阶梯轴",
+        "齿轮轴"
+      ],
+      "status": "candidate",
+      "parameters": {
+        "required": [
+          {
+            "name": "segments",
+            "label_zh": "长度直径序列",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "total",
+            "label_zh": "全长",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "datum",
+            "label_zh": "基准与定位",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          }
+        ],
+        "conditional": [],
+        "optional": []
+      },
+      "drawing": {
+        "review": "在功能轴段单标公差带，密封跑道与锁紧螺纹分段，完整尺寸链的总长用参考尺寸。",
+        "representation_status": "course_only"
+      },
+      "sources": [
+        "cad-coder/references/parts.md，具体尺寸由项目计算书给定"
+      ],
+      "implementation": {
+        "data_status": "project_input",
+        "helper_status": "preflight_only",
+        "formal_available": false,
+        "formal_reason": "仅核对指定接口，产品数据及工艺另审"
+      }
+    },
+    {
+      "id": "helical_pair",
+      "name_zh": "斜齿轮、齿轮副",
+      "name_en": "helical pair",
+      "aliases": [
+        "斜齿轮",
+        "齿轮副"
+      ],
+      "status": "candidate",
+      "parameters": {
+        "required": [
+          {
+            "name": "mn",
+            "label_zh": "法向模数",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "teeth",
+            "label_zh": "两轮齿数",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "beta",
+            "label_zh": "螺旋角",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "hands",
+            "label_zh": "两轮旋向",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "widths",
+            "label_zh": "齿宽",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "center",
+            "label_zh": "中心距",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "alpha",
+            "label_zh": "法向压力角",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          }
+        ],
+        "conditional": [],
+        "optional": []
+      },
+      "drawing": {
+        "review": "平行轴外啮合、零变位时核对等角反向和分度圆。轴齿整体加工时不另计轮毂。",
+        "representation_status": "course_only"
+      },
+      "sources": [
+        "cad-coder/references/parts.md，具体尺寸由项目计算书给定"
+      ],
+      "implementation": {
+        "data_status": "project_input",
+        "helper_status": "preflight_only",
+        "formal_available": false,
+        "formal_reason": "仅核对指定接口，产品数据及工艺另审"
+      }
+    },
+    {
+      "id": "bearing_dgbb",
+      "name_zh": "单列深沟球轴承、轴颈、座孔",
+      "name_en": "bearing dgbb",
+      "aliases": [
+        "单列深沟球轴承",
+        "轴颈",
+        "座孔"
+      ],
+      "status": "candidate",
+      "parameters": {
+        "required": [
+          {
+            "name": "model",
+            "label_zh": "型号",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "d",
+            "label_zh": "内径",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "D",
+            "label_zh": "外径",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "width",
+            "label_zh": "宽度",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "journals",
+            "label_zh": "两支点轴径",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "seats",
+            "label_zh": "两支点座孔",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "journal_tol",
+            "label_zh": "轴颈公差带",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "seat_tol",
+            "label_zh": "座孔公差带",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "fixed",
+            "label_zh": "固定端",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "duty",
+            "label_zh": "套圈与载荷相对运动",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          }
+        ],
+        "conditional": [],
+        "optional": []
+      },
+      "drawing": {
+        "review": "单独标轴颈及座孔，不把两者拼成配合代号。检查固定端、游动端、挡肩和圆角。",
+        "representation_status": "course_only"
+      },
+      "sources": [
+        "cad-coder/references/parts.md，具体尺寸由项目计算书给定"
+      ],
+      "implementation": {
+        "data_status": "project_input",
+        "helper_status": "preflight_only",
+        "formal_available": false,
+        "formal_reason": "仅核对指定接口，产品数据及工艺另审"
+      }
+    },
+    {
+      "id": "keyed_joint",
+      "name_zh": "平键连接、键槽、轮毂配合",
+      "name_en": "keyed joint",
+      "aliases": [
+        "平键连接",
+        "键槽",
+        "轮毂配合"
+      ],
+      "status": "candidate",
+      "parameters": {
+        "required": [
+          {
+            "name": "shaft",
+            "label_zh": "轴径",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "bore",
+            "label_zh": "孔径",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "shaft_tol",
+            "label_zh": "轴公差带",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "bore_tol",
+            "label_zh": "孔公差带",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "seat",
+            "label_zh": "轴段长",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "hub",
+            "label_zh": "毂长",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "form",
+            "label_zh": "键型",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "key",
+            "label_zh": "宽高长",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "depths",
+            "label_zh": "轴毂槽深",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "fits",
+            "label_zh": "轴槽毂槽公差带",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          }
+        ],
+        "conditional": [],
+        "optional": []
+      },
+      "drawing": {
+        "review": "键有效长要扣除圆头。尺寸分别按轴径减轴槽深和孔径加毂槽深标注。正常连接与紧密连接不混用。",
+        "representation_status": "course_only"
+      },
+      "sources": [
+        "中南大学出版社《附表 键》第1页，GB/T 1095—2003 及 1096—2003"
+      ],
+      "implementation": {
+        "data_status": "project_input",
+        "helper_status": "preflight_only",
+        "formal_available": false,
+        "formal_reason": "仅核对指定接口，产品数据及工艺另审"
+      }
+    },
+    {
+      "id": "radial_lip_seal",
+      "name_zh": "骨架油封、唇形密封圈",
+      "name_en": "radial lip seal",
+      "aliases": [
+        "骨架油封",
+        "唇形密封圈"
+      ],
+      "status": "candidate",
+      "parameters": {
+        "required": [
+          {
+            "name": "d",
+            "label_zh": "轴径",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "D",
+            "label_zh": "座孔径",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "width",
+            "label_zh": "宽度",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "track",
+            "label_zh": "跑道范围",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "occupied",
+            "label_zh": "油封范围",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "thread",
+            "label_zh": "螺纹范围",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "tol",
+            "label_zh": "表面与公差要求",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          }
+        ],
+        "conditional": [],
+        "optional": []
+      },
+      "drawing": {
+        "review": "核唇口方向，跑道避开螺纹和键槽。油封外壳及配合孔按供方确认，不能套用轴承座公差。",
+        "representation_status": "course_only"
+      },
+      "sources": [
+        "cad-coder/references/parts.md，具体尺寸由项目计算书给定"
+      ],
+      "implementation": {
+        "data_status": "project_input",
+        "helper_status": "preflight_only",
+        "formal_available": false,
+        "formal_reason": "仅核对指定接口，产品数据及工艺另审"
+      }
+    },
+    {
+      "id": "bearing_cover",
+      "name_zh": "透盖、闷盖、轴承端盖",
+      "name_en": "bearing cover",
+      "aliases": [
+        "透盖",
+        "闷盖",
+        "轴承端盖"
+      ],
+      "status": "candidate",
+      "parameters": {
+        "required": [
+          {
+            "name": "kind",
+            "label_zh": "型式",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "seat",
+            "label_zh": "座孔",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "pcd",
+            "label_zh": "螺钉分布圆",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "outside",
+            "label_zh": "凸缘直径",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "bolts",
+            "label_zh": "螺钉配置",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "location",
+            "label_zh": "所在端",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          }
+        ],
+        "conditional": [],
+        "optional": []
+      },
+      "drawing": {
+        "review": "区分固定与游动，核紧固件、密封腔与锁紧件包络和拆装间隙。",
+        "representation_status": "course_only"
+      },
+      "sources": [
+        "cad-coder/references/parts.md，具体尺寸由项目计算书给定"
+      ],
+      "implementation": {
+        "data_status": "project_input",
+        "helper_status": "preflight_only",
+        "formal_available": false,
+        "formal_reason": "仅核对指定接口，产品数据及工艺另审"
+      }
+    },
+    {
+      "id": "split_case",
+      "name_zh": "箱盖、箱座、剖分箱体",
+      "name_en": "split case",
+      "aliases": [
+        "箱盖",
+        "箱座",
+        "剖分箱体"
+      ],
+      "status": "candidate",
+      "parameters": {
+        "required": [
+          {
+            "name": "centers",
+            "label_zh": "中心距",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "wall",
+            "label_zh": "壁厚",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "span",
+            "label_zh": "跨距",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "base",
+            "label_zh": "底座外形",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "feet",
+            "label_zh": "安装孔径孔距",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "level",
+            "label_zh": "轴中心高",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          }
+        ],
+        "conditional": [],
+        "optional": []
+      },
+      "drawing": {
+        "review": "剖分面配作定位销后同镗，标安装基面、中心高和地脚孔距。",
+        "representation_status": "course_only"
+      },
+      "sources": [
+        "cad-coder/references/parts.md，具体尺寸由项目计算书给定"
+      ],
+      "implementation": {
+        "data_status": "project_input",
+        "helper_status": "preflight_only",
+        "formal_available": false,
+        "formal_reason": "仅核对指定接口，产品数据及工艺另审"
+      }
+    },
+    {
+      "id": "pin_coupling",
+      "name_zh": "弹性柱销联轴器、半联轴器",
+      "name_en": "pin coupling",
+      "aliases": [
+        "弹性柱销联轴器",
+        "半联轴器"
+      ],
+      "status": "candidate",
+      "parameters": {
+        "required": [
+          {
+            "name": "model",
+            "label_zh": "型号",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "d",
+            "label_zh": "孔径",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "hub",
+            "label_zh": "孔长",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "gap",
+            "label_zh": "端面间隙",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "torque",
+            "label_zh": "公称转矩",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "mate",
+            "label_zh": "工作机轴端",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          }
+        ],
+        "conditional": [],
+        "optional": []
+      },
+      "drawing": {
+        "review": "分列两轴端，尺寸待确认时仅画已知侧，校核端压板及间隙。",
+        "representation_status": "course_only"
+      },
+      "sources": [
+        "cad-coder/references/parts.md，具体尺寸由项目计算书给定"
+      ],
+      "implementation": {
+        "data_status": "project_input",
+        "helper_status": "preflight_only",
+        "formal_available": false,
+        "formal_reason": "仅核对指定接口，产品数据及工艺另审"
+      }
+    },
+    {
+      "id": "motor_end",
+      "name_zh": "电动机、轴伸",
+      "name_en": "motor end",
+      "aliases": [
+        "电动机",
+        "轴伸"
+      ],
+      "status": "candidate",
+      "parameters": {
+        "required": [
+          {
+            "name": "model",
+            "label_zh": "型号",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "d",
+            "label_zh": "轴径",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "length",
+            "label_zh": "轴伸",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "height",
+            "label_zh": "轴高",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "tolerance",
+            "label_zh": "外购轴伸公差",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          }
+        ],
+        "conditional": [],
+        "optional": []
+      },
+      "drawing": {
+        "review": "轴伸、键和底脚按电机图，未知轴公差不套减速器设计值。",
+        "representation_status": "course_only"
+      },
+      "sources": [
+        "cad-coder/references/parts.md，具体尺寸由项目计算书给定"
+      ],
+      "implementation": {
+        "data_status": "project_input",
+        "helper_status": "preflight_only",
+        "formal_available": false,
+        "formal_reason": "仅核对指定接口，产品数据及工艺另审"
+      }
+    },
+    {
+      "id": "retention",
+      "name_zh": "轴端挡板、止动垫圈、圆螺母、锁紧件",
+      "name_en": "retention",
+      "aliases": [
+        "轴端挡板",
+        "止动垫圈",
+        "圆螺母",
+        "锁紧件"
+      ],
+      "status": "candidate",
+      "parameters": {
+        "required": [
+          {
+            "name": "location",
+            "label_zh": "位置",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "method",
+            "label_zh": "方式",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "review",
+            "label_zh": "校核内容",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          }
+        ],
+        "conditional": [],
+        "optional": []
+      },
+      "drawing": {
+        "review": "核对细牙螺距、挡圈接触面、止动结构与有效旋合长度。",
+        "representation_status": "course_only"
+      },
+      "sources": [
+        "cad-coder/references/parts.md，具体尺寸由项目计算书给定"
+      ],
+      "implementation": {
+        "data_status": "project_input",
+        "helper_status": "preflight_only",
+        "formal_available": false,
+        "formal_reason": "仅核对指定接口，产品数据及工艺另审"
+      }
+    },
+    {
+      "id": "equipment_item",
+      "name_zh": "附件、紧固件组、箱体附件",
+      "name_en": "equipment item",
+      "aliases": [
+        "附件",
+        "紧固件组",
+        "箱体附件"
+      ],
+      "status": "candidate",
+      "parameters": {
+        "required": [
+          {
+            "name": "location",
+            "label_zh": "部位",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "specification",
+            "label_zh": "规格",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "review",
+            "label_zh": "审查内容",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          }
+        ],
+        "conditional": [],
+        "optional": []
+      },
+      "drawing": {
+        "review": "未给出长度或数量时保留待定，标准件规格与安装孔径分列。",
+        "representation_status": "course_only"
+      },
+      "sources": [
+        "cad-coder/references/parts.md，具体尺寸由项目计算书给定"
+      ],
+      "implementation": {
+        "data_status": "project_input",
+        "helper_status": "preflight_only",
+        "formal_available": false,
+        "formal_reason": "仅核对指定接口，产品数据及工艺另审"
+      }
+    },
+    {
+      "id": "axial_stack",
+      "name_zh": "轴承压环、轴向锁紧组件",
+      "name_en": "axial stack",
+      "aliases": [
+        "轴承压环",
+        "轴向锁紧组件"
+      ],
+      "status": "candidate",
+      "parameters": {
+        "required": [
+          {
+            "name": "bearing",
+            "label_zh": "轴承编号",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "side",
+            "label_zh": "支点",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "end",
+            "label_zh": "轴颈端距",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "ring",
+            "label_zh": "压环内径外径宽度",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "nut",
+            "label_zh": "螺母公称直径外径厚度",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "limit",
+            "label_zh": "螺纹远端坐标",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          },
+          {
+            "name": "cavity",
+            "label_zh": "腔径",
+            "positive": true,
+            "note": "按项目来源输入，不填默认值"
+          }
+        ],
+        "conditional": [
+          {
+            "name": "washer",
+            "label_zh": "垫圈内径外径厚度",
+            "positive": false,
+            "note": "按项目来源输入，不填默认值",
+            "trigger_key": "locking",
+            "trigger_required": [
+              "washer"
+            ],
+            "trigger_not_required": [
+              "integral"
+            ],
+            "condition": "垫圈止动须给尺寸。自带止动时不填。"
+          }
+        ],
+        "optional": [
+          {
+            "name": "locking",
+            "label_zh": "止动方式",
+            "note": "washer 或 integral。旧清单含垫圈时按 washer 审查。",
+            "positive": false
+          },
+          {
+            "name": "journal_end",
+            "label_zh": "轴颈外端距",
+            "unit": "mm",
+            "positive": true,
+            "note": "有圆柱退刀槽时给出，支点中心向外为正，槽延伸至 end"
+          },
+          {
+            "name": "bore_delta",
+            "label_zh": "压环孔偏差",
+            "positive": false,
+            "note": "[下偏差, 上偏差]，不代替孔轴极限验算"
+          }
+        ]
+      },
+      "drawing": {
+        "review": "以支点为原点向外取正。压环跨轴颈端部，只压内圈。分清垫圈和自带止动，另列轴端到螺纹的装入、退出和工具路径。",
+        "representation_status": "course_only"
+      },
+      "sources": [
+        "KM与MB配套目录，压环按轴颈、内圈端面和螺纹长度设计。"
+      ],
+      "implementation": {
+        "data_status": "project_input",
+        "helper_status": "preflight_only",
+        "formal_available": false,
+        "formal_reason": "仅核对指定接口，产品数据及工艺另审"
+      }
+    }
+  ]
+}

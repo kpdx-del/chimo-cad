@@ -1,0 +1,880 @@
+{
+  "mode": "course",
+  "parts": [
+    {
+      "id": "KM7+MB7",
+      "category": "axial_stack",
+      "qty": 1,
+      "source": "锁紧选型表、§4",
+      "p": {
+        "bearing": "6308",
+        "side": "A",
+        "end": 12,
+        "ring": [
+          40,
+          50,
+          3
+        ],
+        "washer": [
+          35,
+          57,
+          1.25
+        ],
+        "nut": [
+          35,
+          52,
+          8
+        ],
+        "limit": 30,
+        "cavity": 70
+      }
+    },
+    {
+      "id": "KM11+MB11",
+      "category": "axial_stack",
+      "qty": 1,
+      "source": "锁紧选型表、§4",
+      "p": {
+        "bearing": "6312",
+        "side": "B",
+        "end": 17,
+        "ring": [
+          60,
+          78,
+          4
+        ],
+        "washer": [
+          55,
+          81,
+          1.5
+        ],
+        "nut": [
+          55,
+          75,
+          11
+        ],
+        "limit": 37,
+        "cavity": 106
+      }
+    },
+    {
+      "id": "V带",
+      "category": "belt_drive",
+      "qty": 4,
+      "source": "§3.1",
+      "p": {
+        "profile": "A",
+        "count": 4,
+        "length": 1750,
+        "power": 6.641291,
+        "capacity": 2.1851196,
+        "center": 529.91
+      }
+    },
+    {
+      "id": "小带轮",
+      "category": "v_pulley",
+      "qty": 1,
+      "source": "表6",
+      "p": {
+        "profile": "A",
+        "count": 4,
+        "pitch": 15,
+        "edge": 9,
+        "width": 63,
+        "datum": 112,
+        "angle": 34,
+        "top": 2.75,
+        "bottom": 8.7,
+        "groove": 11,
+        "od": 117.5,
+        "hub": 70,
+        "joint": "K1"
+      }
+    },
+    {
+      "id": "大带轮",
+      "category": "v_pulley",
+      "qty": 1,
+      "source": "表6",
+      "p": {
+        "profile": "A",
+        "count": 4,
+        "pitch": 15,
+        "edge": 9,
+        "width": 63,
+        "datum": 315,
+        "angle": 38,
+        "top": 2.75,
+        "bottom": 8.7,
+        "groove": 11,
+        "od": 320.5,
+        "hub": 48,
+        "joint": "K2"
+      }
+    },
+    {
+      "id": "高速齿轮轴",
+      "category": "shaft_step",
+      "qty": 1,
+      "source": "表11",
+      "p": {
+        "segments": [
+          [
+            46,
+            30
+          ],
+          [
+            62,
+            35
+          ],
+          [
+            30,
+            40
+          ],
+          [
+            17,
+            50
+          ],
+          [
+            80,
+            81.3157894736842
+          ],
+          [
+            143.5,
+            50
+          ],
+          [
+            24.5,
+            40
+          ]
+        ],
+        "total": 403,
+        "datum": "两轴承轴颈，固定端左"
+      }
+    },
+    {
+      "id": "中间齿轮轴",
+      "category": "shaft_step",
+      "qty": 1,
+      "source": "表12",
+      "p": {
+        "segments": [
+          [
+            53,
+            45
+          ],
+          [
+            73.5,
+            55
+          ],
+          [
+            22.5,
+            65
+          ],
+          [
+            100,
+            103.14285714285714
+          ],
+          [
+            22.5,
+            56
+          ],
+          [
+            26.5,
+            45
+          ]
+        ],
+        "total": 298,
+        "datum": "两轴承轴颈，固定端左"
+      }
+    },
+    {
+      "id": "低速轴",
+      "category": "shaft_step",
+      "qty": 1,
+      "source": "表13",
+      "p": {
+        "segments": [
+          [
+            32.5,
+            60
+          ],
+          [
+            104.5,
+            72
+          ],
+          [
+            17.5,
+            82
+          ],
+          [
+            93.5,
+            70
+          ],
+          [
+            56,
+            60
+          ],
+          [
+            48,
+            55
+          ],
+          [
+            110,
+            50
+          ]
+        ],
+        "total": 462,
+        "datum": "两轴承轴颈，固定端右"
+      }
+    },
+    {
+      "id": "高速级",
+      "category": "helical_pair",
+      "qty": "一对，含轴齿",
+      "source": "表7、8",
+      "p": {
+        "mn": 2.5,
+        "teeth": [
+          30,
+          84
+        ],
+        "beta": 10.65491,
+        "hands": "左右",
+        "widths": [
+          80,
+          75
+        ],
+        "center": 145,
+        "alpha": 20
+      }
+    },
+    {
+      "id": "低速级",
+      "category": "helical_pair",
+      "qty": "一对，含轴齿",
+      "source": "表7、8",
+      "p": {
+        "mn": 3,
+        "teeth": [
+          32,
+          80
+        ],
+        "beta": 8.79741,
+        "hands": "右左",
+        "widths": [
+          100,
+          95
+        ],
+        "center": 170,
+        "alpha": 20
+      }
+    },
+    {
+      "id": "6308",
+      "category": "bearing_dgbb",
+      "qty": 2,
+      "source": "表16、§4",
+      "p": {
+        "model": 6308,
+        "d": 40,
+        "D": 90,
+        "width": 23,
+        "journals": [
+          40,
+          40
+        ],
+        "seats": [
+          90,
+          90
+        ],
+        "journal_tol": "k6",
+        "seat_tol": "H7",
+        "fixed": "A",
+        "duty": "内圈旋转载荷，外圈定向，室内轻微冲击"
+      }
+    },
+    {
+      "id": "6308A",
+      "category": "bearing_cover",
+      "qty": 1,
+      "source": "表18、§4",
+      "p": {
+        "kind": "透",
+        "seat": 90,
+        "pcd": 114,
+        "outside": 132,
+        "bolts": "6×M8",
+        "location": "A"
+      }
+    },
+    {
+      "id": "6308B",
+      "category": "bearing_cover",
+      "qty": 1,
+      "source": "表18、§4",
+      "p": {
+        "kind": "闷",
+        "seat": 90,
+        "pcd": 114,
+        "outside": 132,
+        "bolts": "6×M8",
+        "location": "B"
+      }
+    },
+    {
+      "id": "6309",
+      "category": "bearing_dgbb",
+      "qty": 2,
+      "source": "表16、§4",
+      "p": {
+        "model": 6309,
+        "d": 45,
+        "D": 100,
+        "width": 25,
+        "journals": [
+          45,
+          45
+        ],
+        "seats": [
+          100,
+          100
+        ],
+        "journal_tol": "k6",
+        "seat_tol": "H7",
+        "fixed": "A",
+        "duty": "内圈旋转载荷，外圈定向，室内轻微冲击"
+      }
+    },
+    {
+      "id": "6309A",
+      "category": "bearing_cover",
+      "qty": 1,
+      "source": "表18、§4",
+      "p": {
+        "kind": "闷",
+        "seat": 100,
+        "pcd": 124,
+        "outside": 142,
+        "bolts": "6×M8",
+        "location": "A"
+      }
+    },
+    {
+      "id": "6309B",
+      "category": "bearing_cover",
+      "qty": 1,
+      "source": "表18、§4",
+      "p": {
+        "kind": "闷",
+        "seat": 100,
+        "pcd": 124,
+        "outside": 142,
+        "bolts": "6×M8",
+        "location": "B"
+      }
+    },
+    {
+      "id": "6312",
+      "category": "bearing_dgbb",
+      "qty": 2,
+      "source": "表16、§4",
+      "p": {
+        "model": 6312,
+        "d": 60,
+        "D": 130,
+        "width": 31,
+        "journals": [
+          60,
+          60
+        ],
+        "seats": [
+          130,
+          130
+        ],
+        "journal_tol": "k6",
+        "seat_tol": "H7",
+        "fixed": "B",
+        "duty": "内圈旋转载荷，外圈定向，室内轻微冲击"
+      }
+    },
+    {
+      "id": "6312A",
+      "category": "bearing_cover",
+      "qty": 1,
+      "source": "表18、§4",
+      "p": {
+        "kind": "闷",
+        "seat": 130,
+        "pcd": 154,
+        "outside": 172,
+        "bolts": "6×M8",
+        "location": "A"
+      }
+    },
+    {
+      "id": "6312B",
+      "category": "bearing_cover",
+      "qty": 1,
+      "source": "表18、§4",
+      "p": {
+        "kind": "透",
+        "seat": 130,
+        "pcd": 154,
+        "outside": 172,
+        "bolts": "6×M8",
+        "location": "B"
+      }
+    },
+    {
+      "id": "K1",
+      "category": "keyed_joint",
+      "qty": 1,
+      "source": "表20、文献7",
+      "p": {
+        "shaft": 38,
+        "bore": 38,
+        "shaft_tol": "供方待核",
+        "bore_tol": "H7",
+        "seat": 80,
+        "hub": 70,
+        "form": "A",
+        "key": [
+          10,
+          8,
+          50
+        ],
+        "depths": [
+          5,
+          3.3
+        ],
+        "fits": [
+          "N9",
+          "JS9"
+        ]
+      }
+    },
+    {
+      "id": "K2",
+      "category": "keyed_joint",
+      "qty": 1,
+      "source": "表20、文献7",
+      "p": {
+        "shaft": 30,
+        "bore": 30,
+        "shaft_tol": "k6",
+        "bore_tol": "H7",
+        "seat": 46,
+        "hub": 48,
+        "form": "C",
+        "key": [
+          8,
+          7,
+          45
+        ],
+        "depths": [
+          4,
+          3.3
+        ],
+        "fits": [
+          "N9",
+          "JS9"
+        ]
+      }
+    },
+    {
+      "id": "K3",
+      "category": "keyed_joint",
+      "qty": 1,
+      "source": "表20、文献7",
+      "p": {
+        "shaft": 55,
+        "bore": 55,
+        "shaft_tol": "k6",
+        "bore_tol": "H7",
+        "seat": 73.5,
+        "hub": 75,
+        "form": "A",
+        "key": [
+          16,
+          10,
+          63
+        ],
+        "depths": [
+          6,
+          4.3
+        ],
+        "fits": [
+          "N9",
+          "JS9"
+        ]
+      }
+    },
+    {
+      "id": "K4",
+      "category": "keyed_joint",
+      "qty": 1,
+      "source": "表20、文献7",
+      "p": {
+        "shaft": 70,
+        "bore": 70,
+        "shaft_tol": "k6",
+        "bore_tol": "H7",
+        "seat": 93.5,
+        "hub": 95,
+        "form": "A",
+        "key": [
+          20,
+          12,
+          80
+        ],
+        "depths": [
+          7.5,
+          4.9
+        ],
+        "fits": [
+          "N9",
+          "JS9"
+        ]
+      }
+    },
+    {
+      "id": "K5",
+      "category": "keyed_joint",
+      "qty": 1,
+      "source": "表20、文献7",
+      "p": {
+        "shaft": 50,
+        "bore": 50,
+        "shaft_tol": "k6",
+        "bore_tol": "H7",
+        "seat": 110,
+        "hub": 112,
+        "form": "C",
+        "key": [
+          14,
+          9,
+          100
+        ],
+        "depths": [
+          5.5,
+          3.8
+        ],
+        "fits": [
+          "N9",
+          "JS9"
+        ]
+      }
+    },
+    {
+      "id": "高速油封",
+      "category": "radial_lip_seal",
+      "qty": 1,
+      "source": "表21、透盖布局设计",
+      "p": {
+        "d": 35,
+        "D": 52,
+        "width": 8,
+        "track": [
+          -74,
+          -30
+        ],
+        "occupied": [
+          -57,
+          -49
+        ],
+        "thread": [
+          -30,
+          -12
+        ],
+        "tol": "轴 h11 设计选取，座孔待供方确认"
+      }
+    },
+    {
+      "id": "低速油封",
+      "category": "radial_lip_seal",
+      "qty": 1,
+      "source": "表21、透盖布局设计",
+      "p": {
+        "d": 55,
+        "D": 80,
+        "width": 10,
+        "track": [
+          307,
+          335
+        ],
+        "occupied": [
+          317,
+          327
+        ],
+        "thread": [
+          287,
+          307
+        ],
+        "tol": "轴 h11 设计选取，座孔待供方确认"
+      }
+    },
+    {
+      "id": "箱座与箱盖",
+      "category": "split_case",
+      "qty": "各1",
+      "source": "表18",
+      "p": {
+        "centers": [
+          145,
+          170
+        ],
+        "wall": 10,
+        "span": 270,
+        "base": [
+          601,
+          366
+        ],
+        "feet": [
+          18,
+          276.5,
+          318
+        ],
+        "level": 195
+      }
+    },
+    {
+      "id": "联轴器",
+      "category": "pin_coupling",
+      "qty": 1,
+      "source": "表19",
+      "p": {
+        "model": "LX4",
+        "d": 50,
+        "hub": 112,
+        "gap": 3,
+        "torque": 2500,
+        "mate": "滚筒侧暂按Φ50，待核"
+      }
+    },
+    {
+      "id": "电机",
+      "category": "motor_end",
+      "qty": 1,
+      "source": "表2、3",
+      "p": {
+        "model": "Y132M-4",
+        "d": 38,
+        "length": 80,
+        "height": 132,
+        "tolerance": "供方待核"
+      }
+    },
+    {
+      "id": "高速左",
+      "category": "retention",
+      "qty": 1,
+      "source": "§4",
+      "p": {
+        "location": "高速左",
+        "method": "M35×1.5 圆螺母及止动垫圈",
+        "review": "待核止动槽、挡板孔及紧固件"
+      }
+    },
+    {
+      "id": "低速右",
+      "category": "retention",
+      "qty": 1,
+      "source": "§4",
+      "p": {
+        "location": "低速右",
+        "method": "M55×2 圆螺母及止动垫圈",
+        "review": "待核止动槽、挡板孔及紧固件"
+      }
+    },
+    {
+      "id": "轴承内圈挡板",
+      "category": "retention",
+      "qty": 4,
+      "source": "§4",
+      "p": {
+        "location": "轴承内圈挡板",
+        "method": "Ⅰ右、Ⅱ两端、Ⅲ左",
+        "review": "待核止动槽、挡板孔及紧固件"
+      }
+    },
+    {
+      "id": "轮毂压板",
+      "category": "retention",
+      "qty": 3,
+      "source": "§4",
+      "p": {
+        "location": "轮毂压板",
+        "method": "两带轮、减速器侧半联轴器",
+        "review": "待核止动槽、挡板孔及紧固件"
+      }
+    },
+    {
+      "id": "底脚",
+      "category": "equipment_item",
+      "qty": 6,
+      "source": "§3、6、9",
+      "p": {
+        "location": "底脚",
+        "specification": "M16 通孔Φ18",
+        "review": "待核局部紧固及外形"
+      }
+    },
+    {
+      "id": "箱体",
+      "category": "equipment_item",
+      "qty": "待定",
+      "source": "§3、6、9",
+      "p": {
+        "location": "箱体",
+        "specification": "座旁 M12、剖分面 M10",
+        "review": "待核局部紧固及外形"
+      }
+    },
+    {
+      "id": "视孔盖",
+      "category": "equipment_item",
+      "qty": 1,
+      "source": "§3、6、9",
+      "p": {
+        "location": "视孔盖",
+        "specification": "观察孔120×90，M6",
+        "review": "待核局部紧固及外形"
+      }
+    },
+    {
+      "id": "上盖",
+      "category": "equipment_item",
+      "qty": 2,
+      "source": "§3、6、9",
+      "p": {
+        "location": "上盖",
+        "specification": "M10 起盖螺钉",
+        "review": "待核局部紧固及外形"
+      }
+    },
+    {
+      "id": "定位销",
+      "category": "equipment_item",
+      "qty": 2,
+      "source": "§3、6、9",
+      "p": {
+        "location": "定位销",
+        "specification": "Φ8 锥销",
+        "review": "待核局部紧固及外形"
+      }
+    },
+    {
+      "id": "通气器、油标",
+      "category": "equipment_item",
+      "qty": "各1",
+      "source": "§3、6、9",
+      "p": {
+        "location": "通气器、油标",
+        "specification": "顶盖与箱壁",
+        "review": "待核局部紧固及外形"
+      }
+    },
+    {
+      "id": "放油",
+      "category": "equipment_item",
+      "qty": 1,
+      "source": "§3、6、9",
+      "p": {
+        "location": "放油",
+        "specification": "M20×1.5 螺塞及密封垫圈",
+        "review": "待核局部紧固及外形"
+      }
+    },
+    {
+      "id": "吊装",
+      "category": "equipment_item",
+      "qty": "待定",
+      "source": "§3、6、9",
+      "p": {
+        "location": "吊装",
+        "specification": "底座吊耳、箱盖吊环",
+        "review": "待核局部紧固及外形"
+      }
+    },
+    {
+      "id": "电机滑轨",
+      "category": "equipment_item",
+      "qty": 1,
+      "source": "§3、6、9",
+      "p": {
+        "location": "电机滑轨",
+        "specification": "M12 底脚，调节行程80，中心高差63",
+        "review": "待核局部紧固及外形"
+      }
+    },
+    {
+      "id": "防护罩",
+      "category": "equipment_item",
+      "qty": "待定",
+      "source": "§3、6、9",
+      "p": {
+        "location": "防护罩",
+        "specification": "带传动与联轴器",
+        "review": "待核局部紧固及外形"
+      }
+    },
+    {
+      "id": "电机轴端",
+      "category": "equipment_item",
+      "qty": 1,
+      "source": "§3、6、9",
+      "p": {
+        "location": "电机轴端",
+        "specification": "压紧隔套，跨越轴端余长10",
+        "review": "待核局部紧固及外形"
+      }
+    },
+    {
+      "id": "Ⅰ左隔套",
+      "category": "spacer",
+      "qty": 1,
+      "source": "图3、表11至13",
+      "p": {
+        "inner_diameter": 40,
+        "outer_diameter": 50,
+        "length": 6.5,
+        "interface": "Ⅰ左",
+        "chamfer_required": false
+      }
+    },
+    {
+      "id": "Ⅱ左隔套",
+      "category": "spacer",
+      "qty": 1,
+      "source": "图3、表11至13",
+      "p": {
+        "inner_diameter": 45,
+        "outer_diameter": 64,
+        "length": 25,
+        "interface": "Ⅱ左",
+        "chamfer_required": false
+      }
+    },
+    {
+      "id": "Ⅲ右隔套",
+      "category": "spacer",
+      "qty": 1,
+      "source": "图3、表11至13",
+      "p": {
+        "inner_diameter": 60,
+        "outer_diameter": 78,
+        "length": 22,
+        "interface": "Ⅲ右",
+        "chamfer_required": false
+      }
+    }
+  ],
+  "review": [
+    "供方轴伸、油封及滚筒接口",
+    "止动槽、压环接触面、挡板孔与游动端热补偿",
+    "精度与检验、附件数量及紧固件长度",
+    "孔轴公差带属本机选用，采购与加工前另审核"
+  ]
+}

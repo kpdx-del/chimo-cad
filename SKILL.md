@@ -1,6 +1,6 @@
 ---
 name: cad-coder
-description: Generate and correct editable mechanical DXF drawings, export 2D FreeCAD documents, and inspect CAD backend capabilities. Use for dimensions, tolerances, datums, roughness, screenshot/DXF diagnosis and cached multi-format previews. Ask for missing technical parameters; never invent manufacturing data. SolidWorks parametric modeling is not yet verified; DXF is not native DWG.
+description: Generate and correct editable mechanical DXF drawings, export 2D FreeCAD documents, and inspect CAD backend capabilities. Use for assembly drawings, gearbox interfaces, installation and removal clearances, tool access, dimensions, tolerances, datums, roughness, screenshot/DXF diagnosis and cached multi-format previews. Ask for missing technical parameters; never invent manufacturing data. SolidWorks parametric modeling is not yet verified; DXF is not native DWG.
 ---
 
 # 尺墨 · ChiMo
@@ -8,6 +8,8 @@ description: Generate and correct editable mechanical DXF drawings, export 2D Fr
 Based on [alexzeng2014/cad-coder-skill](https://github.com/alexzeng2014/cad-coder-skill), secondarily developed by kpdx-del. Preserve upstream MIT license and attribution. This derivative adds engineering annotations, parameter preflight and evidence-based correction; it is not a universal standards-compliance engine.
 
 ## 先明确，再绘图
+
+装配图与结构改错先读[装配审查](references/assembly.md)，按装入、工作、拆出记录每个接口。减速器按[零件与配合](references/gearbox.md)运行 `scripts/gearbox_library.py check`。涉及座凸缘、滑轨、外接件、工具或三维交集时按[空间复验](references/assembly-space.md)运行 `scripts/assembly_space.py`，用独立的设计表与 DXF 实边核对。在报告中区分阻断、待核和未测，不能凭退出码放行。
 
 1. 读取本次附件、现有脚本/DXF、参数及对话，确认草图、正式图或改错。已知信息不重复问。
 2. 先按[标准版本规则](references/standards.md)：明确指定版本则服从题设；未说明则查询并采用已实施且现行的最新版，核对注日期/不注日期引用。再按[输入规则](references/inputs.md)选择课程/通用工程模式，只询问影响交付的缺失参数，每轮1—3项。按[六类专项](references/parts.md)识别条件必需项。

@@ -1,0 +1,42 @@
+{
+  "source": "四带课程案例。表18、JS-00/JS-V、附录B/C及三维核验第2至7页。30°、Φ13直退、120退让、刀口为试验值，measured_od 为建议稿复读值，滑轨原点待核。",
+  "steps": ["松带", "拆大带轮", "取K2", "拆柱销并退滚筒", "拆半联轴器", "取K5", "拆Ⅰ左盖", "拆Ⅱ左盖", "拆Ⅲ左盖", "拆Ⅲ右盖"],
+  "before": [["松带","拆大带轮"], ["拆大带轮","取K2"], ["拆半联轴器","取K5"]],
+  "view_y": [400, 970],
+  "covers": [
+    {"id": "1L", "face": "L", "center": 0, "seat": 90, "pcd": 114, "od": 132, "boss": 132, "measured_od": 132, "probe": [252, 290, 877], "hole": 8, "count": 6, "angle": 30, "tool_d": 13, "remove": "拆Ⅰ左盖", "part": "6308A", "shank_d": 8},
+    {"id": "2L", "face": "L", "center": 145, "seat": 100, "pcd": 124, "od": 142, "boss": 142, "measured_od": 142, "probe": [252, 290, 732], "hole": 8, "count": 6, "angle": 30, "tool_d": 13, "remove": "拆Ⅱ左盖", "part": "6309A", "shank_d": 8},
+    {"id": "3L", "face": "L", "center": 315, "seat": 130, "pcd": 154, "od": 172, "boss": 172, "measured_od": 172, "probe": [252, 290, 562], "hole": 8, "count": 6, "angle": 30, "tool_d": 13, "remove": "拆Ⅲ左盖", "part": "6312A", "shank_d": 8},
+    {"id": "1R", "face": "R", "center": 0, "seat": 90, "pcd": 114, "od": 132, "boss": 132, "measured_od": 132, "probe": [570, 532, 877], "hole": 8, "count": 6, "angle": 30, "tool_d": 13, "part": "6308B", "shank_d": 8},
+    {"id": "2R", "face": "R", "center": 145, "seat": 100, "pcd": 124, "od": 142, "boss": 142, "measured_od": 142, "probe": [570, 532, 732], "hole": 8, "count": 6, "angle": 30, "tool_d": 13, "part": "6309B", "shank_d": 8},
+    {"id": "3R", "face": "R", "center": 315, "seat": 130, "pcd": 154, "od": 172, "boss": 172, "measured_od": 172, "probe": [570, 532, 562], "hole": 8, "count": 6, "angle": 30, "tool_d": 13, "part": "6312B", "shank_d": 8}
+  ],
+  "pulley": {"face": "L", "center": 0, "remove": "拆大带轮", "sweep": [-146, -33], "bands": [{"x": [-122, -74], "r": [15, 30]}, {"x": [-104, -92], "r": [30, 140.8], "holes": [4, 65, 176, 45]}, {"x": [-129.5, -66.5], "r": [140.8, 160.25]}]},
+  "seals": [
+    {"id": "高速油封", "key_x": [-120, -75], "seal_x": [-57, -49], "shaft_end": -120, "travel": -100, "key_height": 7, "key_depth": 4, "shaft_d": 30, "lip_d": 35, "remove_key": "取K2", "remove": "拆Ⅰ左盖", "part": "高速油封"},
+    {"id": "低速油封", "key_x": [336, 436], "seal_x": [317, 327], "shaft_end": 436, "travel": 144, "key_height": 9, "key_depth": 5.5, "shaft_d": 50, "lip_d": 55, "remove_key": "取K5", "remove": "拆Ⅲ右盖", "part": "低速油封"}
+  ],
+  "couplings": [
+    {"id": "输出侧", "engagement": 101, "gap": 3, "retreat": 120, "separate": "拆柱销并退滚筒", "remove": "拆半联轴器"}
+  ],
+  "spacers": [
+    {"id": "Ⅱ左", "profile": [[14, 56], [11, 64]], "start": 12.5, "lip": [19, 24], "bore": 57.2, "part": "Ⅱ左隔套"},
+    {"id": "Ⅲ右", "profile": [[8, 78], [14, 72]], "start": 232.5, "lip": [246, 251], "bore": 73.2, "part": "Ⅲ右隔套"}
+  ],
+  "pullers": [
+    {"id": "B1L", "shoulder": 56.11, "adjacent": 50, "bite": 2.5, "thickness": 3, "space": 6.5},
+    {"id": "B2L", "shoulder": 62.18, "adjacent": 56, "bite": 2.5, "thickness": 3, "space": 14},
+    {"id": "B3L", "shoulder": 81.86, "adjacent": 72, "bite": 2.5, "thickness": 3, "space": 104.5},
+    {"id": "B1R", "shoulder": 56.11, "adjacent": 50, "bite": 2.5, "thickness": 3, "space": 143.5},
+    {"id": "B2R", "shoulder": 62.18, "adjacent": 56, "bite": 2.5, "thickness": 3, "space": 22.5},
+    {"id": "B3R", "shoulder": 81.86, "adjacent": 72, "bite": 2.5, "thickness": 3, "space": 14}
+  ],
+  "rails": [
+    {"id": "电机", "in": 26.25, "out": 52.5, "stroke": 80}
+  ],
+  "pairs": [
+    {"id": "G1/G2 齿顶圆柱", "method": "envelope", "volume": 8441.5897386},
+    {"id": "Bolt2L-4/座 网格", "method": "mesh", "volume": 3.36e-05},
+    {"id": "Bolt2L-4/座 实体复算", "method": "solid", "volume": 0}
+  ]
+}
