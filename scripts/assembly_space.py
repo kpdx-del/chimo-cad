@@ -50,13 +50,14 @@ def measured_boss(msp, probe, seat=0, layer=None, view_y=None):
     for e in msp.query("LINE LWPOLYLINE"):
         if layer is not None and e.dxf.layer != layer:
             continue
-        if e.dxf.invisible:
+        if e.dxf.invisible or e.dxf.layer not in msp.doc.layers:
+            continue
+        entity_layer = msp.doc.layers.get(e.dxf.layer)
+        if entity_layer.is_off() or entity_layer.is_frozen():
             continue
         linetype = e.dxf.linetype.upper()
         if linetype == "BYLAYER":
-            if e.dxf.layer not in msp.doc.layers:
-                continue
-            linetype = msp.doc.layers.get(e.dxf.layer).dxf.linetype.upper()
+            linetype = entity_layer.dxf.linetype.upper()
         if linetype != "CONTINUOUS":
             continue
         if e.dxftype() == "LINE":
@@ -128,6 +129,7 @@ def audit_space(spec, msp=None, parts=None):
         raise ValueError(f"未知检查组 {sorted(unknown)}")
     steps = _names(spec["steps"], "steps") if "steps" in spec else []
     issues, metrics, covers = [], {}, []
+    used_probes = []
     wheel = spec.get("pulley")
     if "pulley" in spec and (not isinstance(wheel, dict) or not spec.get("covers")):
         raise ValueError("pulley 需提供端盖及带轮参数")
@@ -162,6 +164,23 @@ def audit_space(spec, msp=None, parts=None):
             elif ref[key] != row[field]:
                 issue("SPACE_CONFLICT", f"{name}.{field} 与 {row['part']}.{key} 不符", "对照实际图元和最新清单")
 
+    def read_cover_boss(seat):
+        if "probe" not in row:
+            return None
+        a, b, center = map(_number, row["probe"])
+        position = (min(a, b), max(a, b), center)
+        layer = row.get("layer")
+        if layer is not None and (not isinstance(layer, str) or not layer.strip()):
+            raise ValueError("layer 需为非空图层名")
+        for previous, scope, owner in used_probes:
+            if layer is not None and scope is not None and layer.casefold() != scope.casefold():
+                continue
+            if all(abs(s-t) <= 1e-6 for s, t in zip(position, previous)):
+                issue("PROBE_REUSED", f"与 {owner} 重用同一对测站 {position}", "按端盖的实际位置重取两站，反向填写仍是原测站")
+                return None
+        used_probes.append((position, layer, name))
+        return measured_boss(msp, row["probe"], seat, layer, spec.get("view_y"))
+
     def check_cover():
         compare({"pcd": "pcd", "seat": "seat", "od": "outside"})
         y, pcd = _number(row["center"]), positive(row["pcd"])
@@ -180,10 +199,7 @@ def audit_space(spec, msp=None, parts=None):
             issue("SPLIT_HOLE", f"孔边到剖分面 {split-hole/2:g}", "转动首孔相位并复查所有孔")
         if len(points) > 1 and math.dist(points[0], points[1]) <= hole:
             issue("HOLE_PITCH", "同圈相邻孔未留材料", "复核孔数和分布圆")
-        actual = row.get("measured_od")
-        if msp is not None:
-            actual = (measured_boss(msp, row["probe"], seat, row.get("layer"), spec.get("view_y"))
-                      if "probe" in row else None)
+        actual = read_cover_boss(seat) if msp is not None else row.get("measured_od")
         if actual is None:
             issue("BOSS_UNKNOWN", "未唯一识别座外缘", "核对两侧实边、单位及剖面，禁止用清单值回填", "review")
         else:

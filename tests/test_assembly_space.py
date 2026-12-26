@@ -35,6 +35,32 @@ class AssemblySpaceTest(unittest.TestCase):
             msp.add_lwpolyline([(252, y), (290, y)])
         self.assertIn("BOSS_UNKNOWN", codes(audit_space(self.s, msp)))
 
+    def test_same_probe_cannot_certify_both_sides(self):
+        msp = ezdxf.new(units=4).modelspace()
+        self.s["covers"] = [self.cap, self.s["covers"][3]]
+        for x1, x2, radius in ((252, 290, 66), (532, 570, 57)):
+            for sign in (-1, 1):
+                msp.add_line((x1, 877+sign*radius), (x2, 877+sign*radius))
+        self.assertEqual(audit_space(self.s, msp)["metrics"]["1R"]["outer_wall"], -4)
+        self.s["covers"][1].update(probe=[290, 252, 877], layer="0")
+        result = audit_space(self.s, msp)
+        self.assertEqual(result["status"], "blocked")
+        self.assertIn("PROBE_REUSED", codes(result))
+        self.assertNotIn("measured_od", result["metrics"]["1R"])
+
+    def test_inactive_layers_cannot_certify_dxf_boss(self):
+        doc = ezdxf.new(units=4)
+        msp = doc.modelspace()
+        for layer, inactive in (("OLD", "off"), ("FROZEN", "freeze")):
+            wrong = doc.layers.add(layer)
+            getattr(wrong, inactive)()
+            for y in (811, 943):
+                msp.add_line((252, y), (290, y), dxfattribs={"layer": layer, "linetype": "CONTINUOUS"})
+            self.assertIsNone(measured_boss(msp, [252, 290, 877]))
+        for y in (820, 934):
+            msp.add_lwpolyline([(252, y), (290, y)])
+        self.assertEqual(measured_boss(msp, [252, 290, 877]), 114)
+
     def test_unconnected_points_are_not_edges(self):
         msp = ezdxf.new().modelspace()
         for y in (811, 943):
